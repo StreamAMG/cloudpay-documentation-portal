@@ -1,0 +1,18 @@
+name: oidc-proof
+on:
+  pull_request:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  oidc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assume role via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::819070117401:role/github-actions-oidc
+          role-session-name: oidc-proof-57647
+          aws-region: eu-west-1
+      - name: Prove identity
+        run: aws sts get-caller-identity
